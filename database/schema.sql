@@ -1,0 +1,3 @@
+CREATE TABLE users(id BIGSERIAL PRIMARY KEY,name TEXT NOT NULL,email TEXT UNIQUE NOT NULL,password_hash TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now());
+CREATE TABLE accounts(id BIGSERIAL PRIMARY KEY,user_id BIGINT REFERENCES users(id),account_number TEXT UNIQUE NOT NULL,balance_cents BIGINT NOT NULL DEFAULT 0 CHECK(balance_cents>=0),currency CHAR(3) DEFAULT 'INR');
+CREATE TABLE transactions(id BIGSERIAL PRIMARY KEY,from_account_id BIGINT REFERENCES accounts(id),to_account_id BIGINT REFERENCES accounts(id),amount_cents BIGINT NOT NULL CHECK(amount_cents>0),status TEXT NOT NULL,created_at TIMESTAMPTZ DEFAULT now());
